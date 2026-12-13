@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-sheba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e3efff;
+}
+
+nav {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8.4%;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #152a3c;
+}
+
+.logo span {
+    color: #0065c9;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.links a {
+    text-decoration: none;
+    color: #263b4c;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.links a.active {
+    color: #0065c9;
+    border-bottom: 2px solid #0065c9;
+    padding-bottom: 4px;
+}
+
+.links a:hover {
+    color: #0065c9;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 40px;
+    padding: 13px 32px;
+    transition: 0.3s;
+}
+
+.login {
+    background: transparent;
+    border: 1px solid #0065c9;
+    color: #0065c9;
+}
+
+.signup {
+    background: #0065c9;
+    border: 1px solid #0065c9;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+/* Mobile Menu */
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    color: #0065c9;
+    font-size: 30px;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        height: 100px;
+        padding: 0 6%;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        right: 6%;
+        left: 6%;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 50, 100, 0.12);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        z-index: 100;
+    }
+
+    .links.show {
+        display: flex;
+    }
+
+    .buttons {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        E-<span>sheba</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Open menu"
+    aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="links" id="menu">
+        <a href="#" class="active">Home</a>
+        <a href="#">About</a>
+        <a href="#">Application</a>
+        <a href="#">History</a>
+    </div>
+
+    <div class="buttons">
+        <button class="login">Log in</button>
+        <button class="signup">Sign up</button>
+    </div>
+
+</nav>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", () => {
+    menu.classList.toggle("show");
+
+    const isOpen = menu.classList.contains("show");
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", isOpen);
+});
+</script>
+
+</body>
+</html>
